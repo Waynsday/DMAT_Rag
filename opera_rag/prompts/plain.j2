@@ -1,0 +1,9 @@
+Answer the question using only the context below. If the context does not contain the answer, reply exactly: I do not know.
+
+Context:
+{% for c in contexts %}
+[{{ c.n }}] ({{ c.source }}) {{ c.text }}
+{% endfor %}
+
+Question: {{ query }}
+Answer:

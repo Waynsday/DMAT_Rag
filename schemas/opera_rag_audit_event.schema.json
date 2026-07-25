@@ -1,0 +1,108 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://opera-rag.org/schemas/audit-event/1.0.json",
+  "title": "OPERA-RAG audit event",
+  "description": "One structured record per served request. Fields event_id through egress are the specification of Section 3.6; the remainder were added when the schema was instantiated in Experiment 9.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "event_id", "timestamp",
+    "model_id", "model_quantization", "embedding_id", "embedding_quantization",
+    "retrieved_chunks", "ragas_scores", "judge_id", "user_id_hash",
+    "latency_ms", "egress",
+    "query_hash", "answer_hash", "retriever_id", "top_k",
+    "prompt_template_id", "corpus_fingerprint", "index_id",
+    "policy_id", "retention_days", "redaction_mode",
+    "prev_event_hash", "event_hash"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0" },
+    "event_id": { "type": "string", "format": "uuid" },
+    "timestamp": { "type": "string", "format": "date-time" },
+
+    "model_id": { "type": "string" },
+    "model_quantization": { "type": "string" },
+    "embedding_id": { "type": "string" },
+    "embedding_quantization": { "type": "string" },
+
+    "retrieved_chunks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["chunk_id", "hash", "rank", "score"],
+        "properties": {
+          "chunk_id": { "type": "string" },
+          "hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+          "rank": { "type": "integer", "minimum": 1 },
+          "score": { "type": "number" },
+          "source_doc": { "type": "string" },
+          "dense_rank": { "type": ["integer", "null"], "minimum": 1 },
+          "bm25_rank": { "type": ["integer", "null"], "minimum": 1 },
+          "fusion_sources": {
+            "type": "array",
+            "items": { "type": "string", "enum": ["dense", "bm25", "rerank"] }
+          }
+        }
+      }
+    },
+
+    "ragas_scores": {
+      "type": ["object", "null"],
+      "additionalProperties": { "type": "number", "minimum": 0, "maximum": 1 }
+    },
+    "judge_id": { "type": ["string", "null"] },
+
+    "user_id_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "latency_ms": { "type": "integer", "minimum": 0 },
+    "egress": { "type": "boolean" },
+
+    "query_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "query_text": {
+      "type": ["string", "null"],
+      "description": "Null unless redaction_mode is 'retain-text'."
+    },
+    "answer_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "answer_chars": { "type": "integer", "minimum": 0 },
+    "refusal": { "type": "boolean" },
+
+    "retriever_id": { "type": "string" },
+    "rrf_k": { "type": ["integer", "null"], "minimum": 1 },
+    "top_k": { "type": "integer", "minimum": 1 },
+    "reranker_id": { "type": ["string", "null"] },
+
+    "prompt_template_id": { "type": "string" },
+    "prompt_template_hash": { "type": "string" },
+
+    "extractor_id": { "type": "string" },
+    "chunk_size": { "type": "integer", "minimum": 1 },
+    "chunk_overlap": { "type": "integer", "minimum": 0 },
+    "corpus_fingerprint": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "index_id": { "type": "string" },
+
+    "timing_ms": {
+      "type": "object",
+      "additionalProperties": { "type": "number", "minimum": 0 }
+    },
+    "peak_rss_mb": { "type": ["number", "null"], "minimum": 0 },
+
+    "egress_targets": { "type": "array", "items": { "type": "string" } },
+    "policy_id": { "type": "string" },
+    "retention_days": { "type": "integer", "minimum": 0 },
+    "redaction_mode": { "type": "string", "enum": ["hash-only", "retain-text"] },
+
+    "prev_event_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "event_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+  },
+
+  "allOf": [
+    {
+      "if": { "properties": { "redaction_mode": { "const": "hash-only" } }, "required": ["redaction_mode"] },
+      "then": { "properties": { "query_text": { "type": "null" } } }
+    },
+    {
+      "if": { "properties": { "egress": { "const": false } }, "required": ["egress"] },
+      "then": { "properties": { "egress_targets": { "maxItems": 0 } } }
+    }
+  ]
+}

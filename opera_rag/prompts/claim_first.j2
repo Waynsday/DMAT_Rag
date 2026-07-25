@@ -1,0 +1,10 @@
+Answer the question from the retrieved passages only. State the answer first, then justify it.
+
+Passages:
+{% for c in contexts %}
+[{{ c.n }}] ({{ c.source }}) {{ c.text }}
+{% endfor %}
+
+Question: {{ query }}
+
+Begin your response with the answer in a single sentence. Follow it with a short justification that quotes or paraphrases the specific passage supporting it, citing the passage identifier. If the passages do not support an answer, respond only: I do not know.
