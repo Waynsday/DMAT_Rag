@@ -1,0 +1,109 @@
+{
+  "event_id": "04ddca49-196d-46ed-a547-abe09672c6f9",
+  "timestamp": "2026-07-25T19:21:39.028Z",
+  "model_id": "qwen2.5:7b-instruct-q4_K_M",
+  "model_quantization": "Q4_K_M",
+  "embedding_id": "Snowflake/snowflake-arctic-embed-m-v1.5",
+  "embedding_quantization": "fp32",
+  "retrieved_chunks": [
+    {
+      "chunk_id": "Expt3.pdf::00008",
+      "hash": "371422cb769b4af61dc79290514cd82dc2aabb2653e3a2e531e0063fa20ddc64",
+      "rank": 1,
+      "score": 0.031545,
+      "source_doc": "Expt3.pdf",
+      "dense_rank": 6,
+      "bm25_rank": 1,
+      "fusion_sources": [
+        "dense",
+        "bm25"
+      ]
+    },
+    {
+      "chunk_id": "Expt3.pdf::00007",
+      "hash": "39da4f5a8db1ede30e2e1b7907dec6a50dc9640335b234ff5bf6edc78dc355f5",
+      "rank": 2,
+      "score": 0.031514,
+      "source_doc": "Expt3.pdf",
+      "dense_rank": 5,
+      "bm25_rank": 2,
+      "fusion_sources": [
+        "dense",
+        "bm25"
+      ]
+    },
+    {
+      "chunk_id": "Expt3.pdf::00009",
+      "hash": "02158619c0cbd795e4ff41c4b35136438a3c3160f9b31c8252390158a5420076",
+      "rank": 3,
+      "score": 0.030798,
+      "source_doc": "Expt3.pdf",
+      "dense_rank": 3,
+      "bm25_rank": 7,
+      "fusion_sources": [
+        "dense",
+        "bm25"
+      ]
+    },
+    {
+      "chunk_id": "Expt8.pdf::00002",
+      "hash": "ea77bde6d6a6587b83d2e6a94788d59625ad86fb0b1e41e4cc6ff599ac0666bb",
+      "rank": 4,
+      "score": 0.030366,
+      "source_doc": "Expt8.pdf",
+      "dense_rank": 9,
+      "bm25_rank": 3,
+      "fusion_sources": [
+        "dense",
+        "bm25"
+      ]
+    },
+    {
+      "chunk_id": "Expt8.pdf::00001",
+      "hash": "d2859351ec59a3b34e01bbf33808ad3a27c77a0d835ea6826a9a391535d3ebb6",
+      "rank": 5,
+      "score": 0.030077,
+      "source_doc": "Expt8.pdf",
+      "dense_rank": 7,
+      "bm25_rank": 6,
+      "fusion_sources": [
+        "dense",
+        "bm25"
+      ]
+    }
+  ],
+  "ragas_scores": null,
+  "judge_id": null,
+  "user_id_hash": "6897c7ee2dc53425001c44371c19cf5fa82fda1f60ff0afb1eb7ed7af0620e86",
+  "latency_ms": 3171,
+  "egress": false,
+  "schema_version": "1.0",
+  "query_hash": "0c31c4a357af8ba11973c1d783919da13c3d5bdd98249b1c29aaf855b2677ece",
+  "query_text": null,
+  "answer_hash": "25cc1ec8b48ed8352e99310dcccf0ad8dda4edc6bcc79c4fea867e4d8a9e9074",
+  "answer_chars": 163,
+  "refusal": true,
+  "retriever_id": "hybrid-rrf",
+  "rrf_k": 60,
+  "top_k": 5,
+  "reranker_id": null,
+  "prompt_template_id": "structured",
+  "prompt_template_hash": "789f67385b7ecc44",
+  "extractor_id": "docling",
+  "chunk_size": 1000,
+  "chunk_overlap": 200,
+  "corpus_fingerprint": "227fd9b51c8581da691ab6c01c47ee989d84c348a9418ff437170f695ce9aa73",
+  "index_id": "lancedb::opera_rag_chunks",
+  "timing_ms": {
+    "retrieval": 440.04,
+    "generation": 2731.36,
+    "evaluation": 0.0
+  },
+  "peak_rss_mb": 1437.7,
+  "egress_targets": [],
+  "policy_id": "opera-rag-default-v1",
+  "retention_days": 365,
+  "redaction_mode": "hash-only",
+  "prev_event_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "event_hash": "99a8c887928e6d03c248c299bb094d5052fd5de32df322019e7d506e000f9c07"
+}

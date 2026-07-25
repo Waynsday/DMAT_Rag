@@ -18,7 +18,8 @@ opera_rag/
 schemas/
   opera_rag_audit_event.schema.json    Supplementary S4
 scripts/
-  run_exp9.py    Experiment 9 - governance and audit walkthrough
+  make_exp9_figures.py                 renders Figures 6 and 7 from a results dir
+Exp9_Governance_AuditWalkthrough.ipynb Experiment 9 - governance and audit walkthrough
 ```
 
 ## Running Experiment 9 on the M3 (canonical run)
@@ -35,27 +36,39 @@ ollama list                     # confirm the tag appears
 curl -s http://127.0.0.1:11434/api/tags | head -c 200
 ```
 
-**Step 2 — install the dependencies into the project environment.**
+**Step 2 — build the project environment.**
 
 ```bash
-uv pip install -r requirements-opera.txt
+uv sync --python 3.12          # creates .venv from pyproject.toml + uv.lock
 ```
+
+Python is pinned to 3.12 in `pyproject.toml`: Torch and Docling wheels are not
+reliably available on 3.13+, and the machine's default `python3` is 3.14, which
+uv would otherwise select. `requirements-opera.txt` remains as the standalone
+dependency list for the reference implementation, but `uv sync` is authoritative
+for this repository.
 
 `docling`, `sentence-transformers` and `lancedb` are the heavy ones; the first
 run also downloads `snowflake-arctic-embed-m-v1.5` (about 430 MB) from Hugging
 Face, so this step needs network access. Everything after it is offline.
 
-**Step 3 — run the walkthrough.**
+**Step 3 — select the kernel and run the walkthrough.**
+
+Register the venv as a Jupyter kernel once:
 
 ```bash
-python scripts/run_exp9.py \
-    --docs docs/E2.2_docs \
-    --out results/exp9_m3 \
-    --trials 50
+.venv/bin/python -m ipykernel install --user \
+    --name dmat-dev --display-name "Python 3.12 (dmat-dev)"
 ```
 
+Then open `Exp9_Governance_AuditWalkthrough.ipynb`, select the
+**Python 3.12 (dmat-dev)** kernel, and run all cells from the project root.
+Selecting any other interpreter is the failure mode to watch for: the system
+Python 3.14 has none of these packages, and the resulting `ModuleNotFoundError`
+points at whichever import happens to come first rather than at the real cause.
+
 Expect roughly 20 to 40 minutes: index construction is a few minutes, and the
-50 paired trials each invoke the 7B generator twice.
+50 paired trials (`TRIALS` in Part 0) each invoke the 7B generator twice.
 
 **Step 4 — return the results directory.** The files needed for the paper are
 
@@ -68,8 +81,9 @@ results/exp9_m3/audit_log.jsonl                 Supplementary S5
 
 ## Validation mode
 
-`--validation` substitutes a TF-IDF/SVD encoder for the sentence encoder and an
-extractive baseline for the generator, so the pipeline and the governance layer
+`opera_rag.config.validation_config()` substitutes a TF-IDF/SVD encoder for the
+sentence encoder and an extractive baseline for the generator, so the pipeline
+and the governance layer
 can be exercised on a machine with no model weights. Artefacts produced this way
 are labelled `VALIDATION (stub components)` in `exp9_summary.json` and the stub
 identifiers appear in the audit events themselves. They are evidence that the

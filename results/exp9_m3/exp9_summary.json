@@ -1,0 +1,177 @@
+{
+  "experiment": "Experiment 9 - governance and audit walkthrough",
+  "mode": "deployment",
+  "platform": {
+    "system": "Darwin",
+    "release": "25.5.0",
+    "machine": "arm64",
+    "processor": "arm",
+    "python": "3.12.0"
+  },
+  "corpus": {
+    "source_dir": "docs/E2.2_docs",
+    "documents": 5,
+    "chunks": 38,
+    "fingerprint": "227fd9b51c8581da691ab6c01c47ee989d84c348a9418ff437170f695ce9aa73",
+    "embedding_seconds": 6.81,
+    "index_bytes": 144461
+  },
+  "configuration": {
+    "embedding_model": "Snowflake/snowflake-arctic-embed-m-v1.5",
+    "embedding_dim": 768,
+    "generator_model": "qwen2.5:7b-instruct-q4_K_M",
+    "quantization": "Q4_K_M",
+    "retriever": "hybrid-rrf",
+    "rrf_k": 60,
+    "top_k": 5,
+    "candidate_k": 20,
+    "prompt_template": "structured",
+    "chunk_size": 1000,
+    "chunk_overlap": 200,
+    "policy_id": "opera-rag-default-v1",
+    "redaction_mode": "hash-only"
+  },
+  "schema_validation": {
+    "checked": true,
+    "valid": true,
+    "errors": []
+  },
+  "overhead": {
+    "trials": 50,
+    "request_latency_ms_audit_disabled": {
+      "n": 50,
+      "mean": 7303.984,
+      "median": 6155.992,
+      "p95": 13548.445,
+      "min": 2855.103,
+      "max": 13608.729
+    },
+    "request_latency_ms_audit_enabled": {
+      "n": 50,
+      "mean": 6844.459,
+      "median": 5977.142,
+      "p95": 13216.074,
+      "min": 2835.583,
+      "max": 14474.782
+    },
+    "audit_stage_ms": {
+      "n": 50,
+      "mean": 1.66,
+      "median": 1.667,
+      "p95": 2.282,
+      "min": 0.69,
+      "max": 3.649
+    },
+    "audit_overhead_fraction_of_request": 0.000279,
+    "event_bytes": {
+      "n": 50,
+      "mean": 2455.6,
+      "median": 2455.5,
+      "p95": 2458,
+      "min": 2453,
+      "max": 2458
+    },
+    "projected_storage_mb_per_1000_queries": 2.342,
+    "projected_storage_mb_per_1e6_queries": 2341.7,
+    "stage_breakdown_ms": {
+      "repetitions": 200,
+      "serialise_ms": 0.0175,
+      "digest_ms": 0.0028,
+      "append_buffered_ms": 0.0232,
+      "append_durable_fsync_ms": 0.0369,
+      "fsync_share_of_durable_write": 0.3715
+    }
+  },
+  "controls": {
+    "content_minimisation": {
+      "log_bytes": 125234,
+      "plaintext_queries_found": 0,
+      "plaintext_answers_found": 0,
+      "holds": true
+    },
+    "identifier_pseudonymisation": {
+      "user_id_hash": "6897c7ee2dc53425001c44371c19cf5fa82fda1f60ff0afb1eb7ed7af0620e86",
+      "digest_length_bits": 256,
+      "raw_identifier_present_in_log": false,
+      "salted": true,
+      "holds": true
+    },
+    "egress": {
+      "generation_endpoint": "http://127.0.0.1:11434",
+      "loopback_classified_as_egress": false,
+      "external_classified_as_egress": true,
+      "external_named": [
+        "https://api.openai.com/v1/chat/completions"
+      ],
+      "event_egress": false,
+      "holds": true
+    },
+    "tamper_evidence": {
+      "clean_log": {
+        "events": 51,
+        "valid": true,
+        "violations": []
+      },
+      "after_single_field_edit": {
+        "events": 51,
+        "valid": false,
+        "violations": [
+          {
+            "line": 26,
+            "reason": "digest mismatch"
+          }
+        ]
+      },
+      "tamper_detected": true,
+      "edit_applied": "latency_ms 13214 -> 13215 at event 26"
+    }
+  },
+  "representative_query": {
+    "query": "What is the recommended sitting posture for office work?",
+    "event_id": "04ddca49-196d-46ed-a547-abe09672c6f9",
+    "answer_chars": 163,
+    "retrieval_diagnostics": {
+      "dense_candidates": 20,
+      "bm25_candidates": 20,
+      "fused_pool": 26,
+      "overlap": 14
+    },
+    "retrieved": [
+      {
+        "rank": 1,
+        "source_doc": "Expt3.pdf",
+        "score": 0.031545,
+        "dense_rank": 6,
+        "bm25_rank": 1
+      },
+      {
+        "rank": 2,
+        "source_doc": "Expt3.pdf",
+        "score": 0.031514,
+        "dense_rank": 5,
+        "bm25_rank": 2
+      },
+      {
+        "rank": 3,
+        "source_doc": "Expt3.pdf",
+        "score": 0.030798,
+        "dense_rank": 3,
+        "bm25_rank": 7
+      },
+      {
+        "rank": 4,
+        "source_doc": "Expt8.pdf",
+        "score": 0.030366,
+        "dense_rank": 9,
+        "bm25_rank": 3
+      },
+      {
+        "rank": 5,
+        "source_doc": "Expt8.pdf",
+        "score": 0.030077,
+        "dense_rank": 7,
+        "bm25_rank": 6
+      }
+    ]
+  }
+}
