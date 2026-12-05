@@ -92,6 +92,9 @@ def listing_figure(data: dict, title: str, out_base: Path, annotations=None, wid
 
     if annotations:
         present = [(f, n) for f, n in annotations if f in y_of_field]
+        # Place labels in the order the fields appear in the record (top to bottom); the
+        # collision pass below assumes descending anchors and misplaces every label otherwise.
+        present.sort(key=lambda fn: -y_of_field[fn[0]])
         anchors = [y_of_field[f] for f, _ in present]
         # Push overlapping labels apart, top-down, so no two collide.
         min_gap = (ANN["size"] * 2.35 / 72) / height

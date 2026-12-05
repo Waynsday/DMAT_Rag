@@ -1,0 +1,14 @@
+question_set,metric,n,mean,ci95_lo,ci95_hi,unparseable
+original5,faithfulness,5,0.8,0.6,1.0,0
+original5,answer_relevancy,5,0.8,0.6,1.0,0
+original5,context_precision,5,0.6,0.3,0.9,0
+original5,answer_correctness,5,0.7,0.5,0.9,0
+original5,overall (mean of the four),5,0.725,,,
+original5,refusal rate,5,0.2,,,
+sample100,faithfulness,100,0.98,0.96,0.995,0
+sample100,answer_relevancy,100,0.99,0.975,1.0,0
+sample100,context_precision,100,0.7525,0.7025,0.8025,0
+sample100,answer_correctness,100,0.95,0.92,0.9751,0
+sample100,overall (mean of the four),100,0.9181,,,
+sample100,refusal rate,100,0.0,,,
+sample100,retrieval hit rate,100,0.92,,,

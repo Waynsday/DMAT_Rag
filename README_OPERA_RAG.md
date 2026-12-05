@@ -19,7 +19,7 @@ schemas/
   opera_rag_audit_event.schema.json    Supplementary S4
 scripts/
   make_exp9_figures.py                 renders Figures 6 and 7 from a results dir
-Exp9_Governance_AuditWalkthrough.ipynb Experiment 9 - governance and audit walkthrough
+notebooks/2_target_stack/Exp9_Governance_AuditWalkthrough.ipynb   Experiment 9 - governance and audit walkthrough
 ```
 
 ## Running Experiment 9 on the M3 (canonical run)
@@ -61,8 +61,8 @@ Register the venv as a Jupyter kernel once:
     --name dmat-dev --display-name "Python 3.12 (dmat-dev)"
 ```
 
-Then open `Exp9_Governance_AuditWalkthrough.ipynb`, select the
-**Python 3.12 (dmat-dev)** kernel, and run all cells from the project root.
+Then open `notebooks/2_target_stack/Exp9_Governance_AuditWalkthrough.ipynb`, select the
+**Python 3.12 (dmat-dev)** kernel, and run all cells. Its setup cell moves to the project root itself.
 Selecting any other interpreter is the failure mode to watch for: the system
 Python 3.14 has none of these packages, and the resulting `ModuleNotFoundError`
 points at whichever import happens to come first rather than at the real cause.

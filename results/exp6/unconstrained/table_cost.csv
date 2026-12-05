@@ -1,0 +1,4 @@
+judge,model,n_calls,median_seconds_per_call,total_hours,usd,data_egress
+J1,gpt-4o-mini,4500,0.863,1.114,0.5494,True
+J2,qwen2.5:7b-instruct-q4_K_M,4500,1.041,1.021,0,False
+J3,llama3.1:8b-instruct-q4_K_M,4500,0.815,1.207,0,False

@@ -1,0 +1,22 @@
+quantity,windows-amd64 (value),windows-amd64 (ci_lo),windows-amd64 (ci_hi)
+total_s median,1.4814,1.3613,1.6706
+total_s p95,2.9669,2.0251,6.5432
+ttft_s median,0.5138,0.498,0.5329
+ttft_s p95,0.6193,0.5737,5.4494
+retrieval_s median,0.0179,0.0179,0.0184
+retrieval_s p95,0.0206,0.019,0.0217
+gen_s median,1.4618,1.3431,1.6514
+gen_s p95,2.9483,2.0073,6.5251
+tokens_per_s median,44.933,42.1797,47.3185
+tokens_per_s p95,53.1745,51.1774,63.369
+runner_rss_mb peak,2009.2,,
+ollama_rss_mb peak,150.1,,
+ollama_model_mb peak,5230.3,,
+ollama_vram_mb peak,5230.3,,
+encode_ms_per_chunk,14.15,,
+index_mb,0.1375,,
+index_build_s,5.54,,
+n_chunks,38,,
+ram_total_gb,31.9,,
+platform,Windows-11-10.0.26300-SP0,,
+label,MEASURED,,

@@ -1,0 +1,12 @@
+factor,level_a,level_b,n_questions,mean_diff_a_minus_b,ci_lo,ci_hi
+strategy,hybrid_rrf60,dense,40,0.0123,-0.0006,0.0286
+strategy,hybrid_rrf60,bm25,40,0.0177,0.0072,0.0287
+strategy,hybrid_rrf10,hybrid_rrf60,40,-0.0007,-0.0042,0.0025
+strategy,hybrid_cc05,hybrid_rrf60,40,0.0031,-0.0051,0.0139
+strategy,hybrid_rrf60_rerank,hybrid_rrf60,40,-0.0003,-0.0177,0.0176
+top_k,5,3,40,0.0138,-0.0017,0.0351
+top_k,8,5,40,0.0145,0.0038,0.0271
+top_k,8,3,40,0.0283,0.007,0.0576
+template,structured,plain,40,0.0049,-0.0124,0.026
+template,claim_first,structured,40,0.0119,0.0,0.0237
+template,claim_first,plain,40,0.0168,-0.003,0.0389

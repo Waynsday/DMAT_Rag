@@ -1,0 +1,6 @@
+qid,question,refusal,faithfulness,answer_relevancy,context_precision,answer_correctness
+O1,What is the purpose of ergonomics in workplace design?,False,1.0,1.0,0.5,1.0
+O2,What are the key factors to consider when evaluating workstation ergonomics?,False,1.0,1.0,1.0,0.5
+O3,How should a computer monitor be positioned for optimal ergonomics?,False,1.0,1.0,1.0,1.0
+O4,What is the recommended sitting posture for office work?,True,0.5,0.5,0.0,0.5
+O5,What are common ergonomic risk factors in manual handling?,False,0.5,0.5,0.5,0.5

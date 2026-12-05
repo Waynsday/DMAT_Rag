@@ -1,0 +1,13 @@
+factor,level,overall_mean,retrieval_hit_rate,latency_s_median
+strategy,bm25,0.9338,0.9583,1.3788
+strategy,dense,0.9296,0.9667,1.2834
+strategy,hybrid_cc05,0.9183,0.9917,1.3365
+strategy,hybrid_rrf10,0.9131,0.9833,1.3732
+strategy,hybrid_rrf60,0.8859,0.9833,1.3688
+strategy,hybrid_rrf60_rerank,0.9449,0.9917,1.5647
+top_k,3,0.9057,0.95,1.2093
+top_k,5,0.9374,0.9917,1.3182
+top_k,8,0.9196,0.9958,1.6252
+template,claim_first,0.9076,0.9792,1.6568
+template,plain,0.9171,0.9792,1.1023
+template,structured,0.9381,0.9792,1.3936

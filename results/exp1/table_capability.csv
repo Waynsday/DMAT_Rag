@@ -1,0 +1,8 @@
+capability,result,evidence
+Text extraction,pass,22644 characters in 26 chunks
+Vector store generation,pass,"26 vectors, embedded in 0.2 s"
+Context retrieval,pass,top-2 returned for every query
+In-context response (should answer),pass,"answer begins: Based on the provided context, the three pillars of the AI Research Program are: 1. **Adva"
+Out-of-context response (should decline),pass,"answer begins: I apologize, but based on the provided context, I do not know the answer to your question "
+Summary response (should answer),pass,answer begins: Here is a brief two-paragraph summary of the content of the document: The document outline
+Cloud model interchangeability,not tested,not exercised in this re-run (would send the document off the machine)

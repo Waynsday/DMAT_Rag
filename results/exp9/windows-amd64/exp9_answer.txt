@@ -1,0 +1,3 @@
+ANSWER: I do not know.
+EVIDENCE: [1], [2], [3], [4], [5]
+CHECK: The passages do not contain any information regarding the recommended sitting posture for office work.

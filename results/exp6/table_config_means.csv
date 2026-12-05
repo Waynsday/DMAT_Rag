@@ -1,0 +1,10 @@
+retriever,generator,J1_overall,J2_overall,J3_overall
+bm25,llama3.1-8b,0.8965,0.8503,0.8689
+bm25,mistral-7b,0.8623,0.8221,0.8271
+bm25,qwen2.5-7b,0.8953,0.8384,0.858
+dense,llama3.1-8b,0.9013,0.8546,0.8811
+dense,mistral-7b,0.8848,0.8435,0.8527
+dense,qwen2.5-7b,0.8979,0.8537,0.8708
+hybrid_rrf60,llama3.1-8b,0.9052,0.858,0.8796
+hybrid_rrf60,mistral-7b,0.8696,0.8323,0.8507
+hybrid_rrf60,qwen2.5-7b,0.8927,0.852,0.8747

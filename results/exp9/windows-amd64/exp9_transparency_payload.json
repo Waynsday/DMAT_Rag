@@ -1,0 +1,89 @@
+{
+  "disclosure_version": "1.0",
+  "generated_by_ai": true,
+  "system": {
+    "name": "OPERA-RAG",
+    "generator_model": "qwen2.5:7b-instruct-q4_K_M",
+    "generator_quantization": "Q4_K_M",
+    "embedding_model": "Snowflake/snowflake-arctic-embed-m-v1.5",
+    "retrieval_strategy": "hybrid-rrf",
+    "corpus_fingerprint": "b2bd86d9edad54a5"
+  },
+  "evidence": [
+    {
+      "rank": 1,
+      "source_document": "Expt3.pdf",
+      "chunk_id": "Expt3.pdf::00008",
+      "content_digest": "371422cb769b4af6",
+      "fusion_score": 0.031545,
+      "retrieved_by": [
+        "dense",
+        "bm25"
+      ]
+    },
+    {
+      "rank": 2,
+      "source_document": "Expt3.pdf",
+      "chunk_id": "Expt3.pdf::00007",
+      "content_digest": "39da4f5a8db1ede3",
+      "fusion_score": 0.031514,
+      "retrieved_by": [
+        "dense",
+        "bm25"
+      ]
+    },
+    {
+      "rank": 3,
+      "source_document": "Expt3.pdf",
+      "chunk_id": "Expt3.pdf::00009",
+      "content_digest": "02158619c0cbd795",
+      "fusion_score": 0.030798,
+      "retrieved_by": [
+        "dense",
+        "bm25"
+      ]
+    },
+    {
+      "rank": 4,
+      "source_document": "Expt8.pdf",
+      "chunk_id": "Expt8.pdf::00002",
+      "content_digest": "ea77bde6d6a6587b",
+      "fusion_score": 0.030366,
+      "retrieved_by": [
+        "dense",
+        "bm25"
+      ]
+    },
+    {
+      "rank": 5,
+      "source_document": "Expt8.pdf",
+      "chunk_id": "Expt8.pdf::00001",
+      "content_digest": "d2859351ec59a3b3",
+      "fusion_score": 0.030077,
+      "retrieved_by": [
+        "dense",
+        "bm25"
+      ]
+    }
+  ],
+  "quality": {
+    "automated_scores": null,
+    "scored_by": null,
+    "answer_declined": true,
+    "caveat": "Scores are produced by an automated evaluator, not a human reviewer, and describe the answer's grounding in the retrieved evidence rather than its real-world correctness."
+  },
+  "performance": {
+    "end_to_end_latency_ms": 3719
+  },
+  "data_handling": {
+    "left_deployment_boundary": false,
+    "external_recipients": [],
+    "query_retained_as": "hash-only",
+    "retention_days": 365,
+    "policy_id": "opera-rag-default-v1"
+  },
+  "audit_reference": {
+    "event_id": "50c28f98-abb0-4ec7-a0f0-9f184cf52268",
+    "event_hash": "fff6ba7f57cf015f"
+  }
+}

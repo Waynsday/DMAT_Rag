@@ -1,0 +1,152 @@
+{
+  "exp4-run": {
+    "state": "ok",
+    "started": "2026-12-02T00:03:21Z",
+    "minutes": 5.1,
+    "args": [
+      "run"
+    ]
+  },
+  "exp3-run": {
+    "state": "ok",
+    "started": "2026-12-02T00:08:27Z",
+    "minutes": 0.7,
+    "args": [
+      "run"
+    ]
+  },
+  "exp8-run": {
+    "state": "ok",
+    "started": "2026-12-02T00:09:11Z",
+    "minutes": 2.2,
+    "args": [
+      "run"
+    ]
+  },
+  "exp8-analyze": {
+    "state": "ok",
+    "started": "2026-12-02T00:11:23Z",
+    "minutes": 0.0,
+    "args": [
+      "analyze"
+    ]
+  },
+  "exp1-run": {
+    "state": "ok",
+    "started": "2026-12-02T00:11:25Z",
+    "minutes": 1.0,
+    "args": [
+      "exp1"
+    ]
+  },
+  "exp2-run": {
+    "state": "ok",
+    "started": "2026-12-02T00:12:26Z",
+    "minutes": 1.3,
+    "args": [
+      "exp2"
+    ]
+  },
+  "exp5-run-cloud": {
+    "state": "ok",
+    "started": "2026-12-02T00:13:42Z",
+    "minutes": 10.3,
+    "args": [
+      "exp5"
+    ]
+  },
+  "exp9-run": {
+    "state": "ok",
+    "started": "2026-12-02T00:23:59Z",
+    "minutes": 2.3,
+    "args": [
+      "run"
+    ]
+  },
+  "exp6-generate": {
+    "state": "ok",
+    "started": "2026-12-02T00:26:17Z",
+    "minutes": 27.3,
+    "args": [
+      "generate",
+      "--n",
+      "100"
+    ]
+  },
+  "exp6-judge-J2": {
+    "state": "ok",
+    "started": "2026-12-02T00:53:34Z",
+    "minutes": 61.3,
+    "args": [
+      "judge",
+      "--judge",
+      "J2"
+    ]
+  },
+  "exp6-judge-J3": {
+    "state": "ok",
+    "started": "2026-12-02T01:54:54Z",
+    "minutes": 72.5,
+    "args": [
+      "judge",
+      "--judge",
+      "J3"
+    ]
+  },
+  "exp6-judge-J1-cloud": {
+    "state": "ok",
+    "started": "2026-12-02T03:07:21Z",
+    "minutes": 67.0,
+    "args": [
+      "judge",
+      "--judge",
+      "J1"
+    ]
+  },
+  "exp6-repro": {
+    "state": "ok",
+    "started": "2026-12-02T04:14:20Z",
+    "minutes": 72.7,
+    "args": [
+      "repro"
+    ]
+  },
+  "exp6-analyze": {
+    "state": "ok",
+    "started": "2026-12-02T05:27:02Z",
+    "minutes": 0.2,
+    "args": [
+      "analyze"
+    ]
+  },
+  "exp7-generate": {
+    "state": "ok",
+    "started": "2026-12-02T05:27:16Z",
+    "minutes": 64.7,
+    "args": [
+      "generate",
+      "--n",
+      "40"
+    ]
+  },
+  "exp7-judge-J3": {
+    "state": "ok",
+    "started": "2026-12-02T06:32:01Z",
+    "minutes": 177.5,
+    "args": [
+      "judge",
+      "--judge",
+      "J3"
+    ]
+  },
+  "exp7-analyze-J3": {
+    "state": "ok",
+    "started": "2026-12-02T09:29:28Z",
+    "minutes": 0.0,
+    "args": [
+      "analyze",
+      "--judge",
+      "J3"
+    ]
+  }
+}

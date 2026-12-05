@@ -1,0 +1,54 @@
+{
+  "label": "MEASURED",
+  "written_utc": "2026-11-30T15:17:09Z",
+  "platform": "macOS-26.6.2-arm64-arm-64bit",
+  "platform_tag": "darwin-arm64",
+  "processor": "arm",
+  "cpu_count_logical": 8,
+  "cpu_count_physical": 8,
+  "ram_total_gb": 16.0,
+  "python": "3.12.0",
+  "packages": {
+    "numpy": "2.3.5",
+    "lancedb": "0.34.0",
+    "sentence_transformers": "5.2.0",
+    "torch": "2.9.1",
+    "scipy": "1.16.3",
+    "faiss": "1.16.0",
+    "chromadb": "1.3.4"
+  },
+  "ollama": {
+    "version": "0.40.19",
+    "models": {
+      "nomic-embed-text:latest": "0a109f422b47",
+      "mistral:7b-instruct-q4_K_M": "1a85656b534f",
+      "llama3.1:8b-instruct-q4_K_M": "46e0c10c039e",
+      "qwen2.5:7b-instruct-q4_K_M": "845dbda0ea48",
+      "gemma4:e2b": "7fbdbf8f5e45",
+      "gemma4:latest": "c6eb396dbd59",
+      "mistral-nemo:latest": "e7e06d107c6c",
+      "qwen2.5:latest": "845dbda0ea48",
+      "llama3.2:latest": "a80c4f17acd5",
+      "gemma3:1b": "8648f39daa8f",
+      "qwen2.5:7b": "845dbda0ea48",
+      "phi3.5:3.8b": "61819fb370a3",
+      "gemma2:9b": "ff02c3702f32",
+      "mistral:7b-instruct": "6577803aa9a0",
+      "llama3.1:8b": "46e0c10c039e",
+      "llama3.2:3b": "a80c4f17acd5",
+      "deepseek-r1:8b": "6995872bfe4c",
+      "llama3:latest": "365c0bd3c000",
+      "mistral:latest": "6577803aa9a0",
+      "qwen3:4b": "359d7dd4bcda"
+    }
+  },
+  "n_questions": 300,
+  "n_chunks": 38,
+  "corpus_fingerprint": "227fd9b51c8581da691ab6c01c47ee989d84c348a9418ff437170f695ce9aa73",
+  "generator": "gpt-4o-mini",
+  "by_type": {
+    "fact": 150,
+    "reasoning": 90,
+    "summary": 60
+  }
+}

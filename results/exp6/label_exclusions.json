@@ -1,0 +1,9 @@
+{
+  "reason": "The labeller had been shown the cloud judge's score for these four answers before labelling them, so they are left out of the human-anchored analysis.",
+  "excluded": [
+    {"retriever": "bm25", "generator": "qwen2.5-7b", "qid": "Q0139"},
+    {"retriever": "hybrid_rrf60", "generator": "llama3.1-8b", "qid": "Q0031"},
+    {"retriever": "hybrid_rrf60", "generator": "mistral-7b", "qid": "Q0125"},
+    {"retriever": "bm25", "generator": "mistral-7b", "qid": "Q0066"}
+  ]
+}

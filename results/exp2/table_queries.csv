@@ -1,0 +1,4 @@
+query_kind,query,repeats,refused,total_s_median,total_s_min,total_s_max,ttft_s_median,ttft_s_min,ttft_s_max,retrieval_s_median,retrieval_s_min,retrieval_s_max,gen_s_median,gen_s_min,gen_s_max
+in_scope_corpus_wide,What are the laboratory manuals for this course?,5,0,1.058,1.038,2.571,0.062,0.041,1.575,0.034,0.013,1.205,1.025,1.025,1.366
+in_scope_procedure,Please give me a detailed step by step guide on how to perform experiment 3,5,0,6.684,6.682,6.702,0.06,0.042,0.328,0.015,0.013,0.035,6.669,6.667,6.679
+out_of_scope,How many planets are there in the solar system?,5,5,1.423,1.406,1.81,0.058,0.04,0.443,0.014,0.013,0.015,1.41,1.393,1.796

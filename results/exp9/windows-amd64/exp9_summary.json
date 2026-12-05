@@ -1,0 +1,207 @@
+{
+  "experiment": "Experiment 9 - governance and audit walkthrough",
+  "mode": "deployment",
+  "platform": {
+    "system": "Windows",
+    "release": "11",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 25 Model 33 Stepping 2, AuthenticAMD",
+    "python": "3.12.16"
+  },
+  "corpus": {
+    "source_dir": "C:\\Users\\Waynsday\\OneDrive\\Desktop\\Wayne\\DMAT\\DMAT_Research\\dmat_dev\\docs\\E2.2_docs",
+    "documents": 5,
+    "chunks": 38,
+    "fingerprint": "b2bd86d9edad54a5452dddd2094a32f296a21786994126e4e4f0b207c6b4bffa",
+    "index_build_seconds": 24.71
+  },
+  "configuration": {
+    "ingestion": {
+      "source_dir": "C:\\Users\\Waynsday\\OneDrive\\Desktop\\Wayne\\DMAT\\DMAT_Research\\dmat_dev\\docs\\E2.2_docs",
+      "extractor": "docling",
+      "chunk_size": 1000,
+      "chunk_overlap": 200,
+      "separators": [
+        "\n\n",
+        "\n",
+        ". ",
+        " ",
+        ""
+      ]
+    },
+    "embedding": {
+      "backend": "sentence-transformers",
+      "model_id": "Snowflake/snowflake-arctic-embed-m-v1.5",
+      "quantization": "fp32",
+      "batch_size": 16,
+      "query_prefix": "Represent this sentence for searching relevant passages: "
+    },
+    "retrieval": {
+      "mode": "hybrid",
+      "rrf_k": 60,
+      "top_k": 5,
+      "candidate_k": 20,
+      "reranker_id": null
+    },
+    "generation": {
+      "backend": "ollama",
+      "model_id": "qwen2.5:7b-instruct-q4_K_M",
+      "quantization": "Q4_K_M",
+      "prompt_template": "structured",
+      "temperature": 0.0,
+      "max_tokens": 512,
+      "seed": 42,
+      "ollama_host": "http://127.0.0.1:11434",
+      "timeout_s": 600
+    },
+    "governance": {
+      "enabled": true,
+      "audit_path": "C:\\Users\\Waynsday\\OneDrive\\Desktop\\Wayne\\DMAT\\DMAT_Research\\dmat_dev\\results\\exp9\\windows-amd64\\audit_log.jsonl",
+      "policy_id": "opera-rag-default-v1",
+      "retention_days": 365,
+      "redaction_mode": "hash-only",
+      "identifier_salt": "opera-rag-reference-salt",
+      "hash_chain": true
+    },
+    "index_dir": "C:\\Users\\Waynsday\\OneDrive\\Desktop\\Wayne\\DMAT\\DMAT_Research\\dmat_dev\\results\\exp9\\windows-amd64\\lancedb",
+    "table_name": "opera_rag_chunks"
+  },
+  "schema_validation": {
+    "checked": true,
+    "valid": true,
+    "errors": []
+  },
+  "overhead": {
+    "trials": 50,
+    "request_latency_ms_audit_disabled": {
+      "n": 50,
+      "mean": 1066.24,
+      "median": 1038.845,
+      "p95": 1441.902,
+      "min": 748.541,
+      "max": 1709.021
+    },
+    "request_latency_ms_audit_enabled": {
+      "n": 50,
+      "mean": 1016.965,
+      "median": 1021.478,
+      "p95": 1294.753,
+      "min": 733.937,
+      "max": 1301.897
+    },
+    "audit_stage_ms": {
+      "n": 50,
+      "mean": 6.845,
+      "median": 7.734,
+      "p95": 8.042,
+      "min": 2.544,
+      "max": 13.124
+    },
+    "audit_overhead_fraction_of_request": 0.00757,
+    "event_bytes": {
+      "n": 50,
+      "mean": 2451.42,
+      "median": 2452.0,
+      "p95": 2454,
+      "min": 2448,
+      "max": 2455
+    },
+    "projected_storage_mb_per_1000_queries": 2.338,
+    "projected_storage_mb_per_1e6_queries": 2338.4,
+    "stage_breakdown_ms": {
+      "repetitions": 200,
+      "serialise_ms": 0.0254,
+      "digest_ms": 0.0021,
+      "append_buffered_ms": 0.0184,
+      "append_durable_fsync_ms": 1.371,
+      "fsync_share_of_durable_write": 0.9866
+    }
+  },
+  "controls": {
+    "content_minimisation": {
+      "log_bytes": 125022,
+      "plaintext_queries_found": 0,
+      "plaintext_answers_found": 0,
+      "content_minimisation_holds": true
+    },
+    "identifier_pseudonymisation": {
+      "user_id_hash": "6897c7ee2dc53425001c44371c19cf5fa82fda1f60ff0afb1eb7ed7af0620e86",
+      "digest_length_bits": 256,
+      "raw_identifier_present_in_log": false,
+      "salted": true
+    },
+    "egress": {
+      "egress": false,
+      "egress_targets": [],
+      "generation_endpoint": "http://127.0.0.1:11434"
+    },
+    "tamper_evidence": {
+      "checked": true,
+      "clean_log": {
+        "events": 51,
+        "valid": true,
+        "violations": []
+      },
+      "after_single_field_edit": {
+        "events": 51,
+        "valid": false,
+        "violations": [
+          {
+            "line": 26,
+            "reason": "digest mismatch"
+          }
+        ]
+      },
+      "tamper_detected": true,
+      "edit_applied": "latency_ms 1030 -> 1031 at event 26"
+    }
+  },
+  "representative_query": {
+    "query": "What is the recommended sitting posture for office work?",
+    "event_id": "50c28f98-abb0-4ec7-a0f0-9f184cf52268",
+    "answer_chars": 166,
+    "retrieved": [
+      {
+        "rank": 1,
+        "source_doc": "Expt3.pdf",
+        "score": 0.031545,
+        "dense_rank": 6,
+        "bm25_rank": 1
+      },
+      {
+        "rank": 2,
+        "source_doc": "Expt3.pdf",
+        "score": 0.031514,
+        "dense_rank": 5,
+        "bm25_rank": 2
+      },
+      {
+        "rank": 3,
+        "source_doc": "Expt3.pdf",
+        "score": 0.030798,
+        "dense_rank": 3,
+        "bm25_rank": 7
+      },
+      {
+        "rank": 4,
+        "source_doc": "Expt8.pdf",
+        "score": 0.030366,
+        "dense_rank": 9,
+        "bm25_rank": 3
+      },
+      {
+        "rank": 5,
+        "source_doc": "Expt8.pdf",
+        "score": 0.030077,
+        "dense_rank": 7,
+        "bm25_rank": 6
+      }
+    ],
+    "retrieval_diagnostics": {
+      "dense_candidates": 20,
+      "bm25_candidates": 20,
+      "fused_pool": 26,
+      "overlap": 14
+    }
+  }
+}

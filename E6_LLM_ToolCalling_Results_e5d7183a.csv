@@ -1,4 +1,0 @@
-Configuration,Overall RAGAS,Faithfulness,Answer Relevancy,Context Precision,Answer Correctness,Educational Quality,Info Richness,Avg Gen Time (s),LangSmith Project
-Router Agent RAG Tools,0.772,0.675,1.0,0.5,0.725,0.9,0.83,64.56,E6_LLM_ToolCalling - 8ce9d175_Router_Agent_RAG_Tools
-RAG Only Baseline,0.741,0.7,0.95,0.5,0.72,0.86,0.715,41.07,E6_LLM_ToolCalling - 8ce9d175_RAG_Only_Baseline
-ReAct Agent RAG Tools,0.681,0.525,0.925,0.5,0.655,0.74,0.74,55.23,E6_LLM_ToolCalling - 8ce9d175_ReAct_Agent_RAG_Tools

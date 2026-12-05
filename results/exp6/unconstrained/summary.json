@@ -1,0 +1,19 @@
+{
+  "label": "MEASURED",
+  "judges_present": [
+    "J1",
+    "J2",
+    "J3"
+  ],
+  "n_scores": {
+    "J1": 4500,
+    "J2": 4500,
+    "J3": 838
+  },
+  "unparseable": {
+    "J1": 0,
+    "J2": 0,
+    "J3": 3662
+  },
+  "ppi": "not computed: no human labels yet (python -m experiments.label)"
+}

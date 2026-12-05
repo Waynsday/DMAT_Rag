@@ -1,0 +1,5 @@
+engine,status,n_vectors,dim,ingest_ms,query_ms_p50,query_ms_p95,peak_rss_mb,rss_growth_mb,index_mb
+faiss,ok,38,768,0.4613,0.0061,0.0078,51.6,15.5,0.1114
+chromadb,ok,38,768,129.9503,1.0198,1.2201,159.0,122.7,0.6154
+qdrant,ok,38,768,232.9226,0.3373,0.4271,102.2,66.0,0.3092
+lancedb,ok,38,768,19.4262,4.1482,4.9519,146.0,109.8,0.1142

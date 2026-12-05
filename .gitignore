@@ -206,3 +206,25 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# OPERA-RAG: third-party papers are copyrighted; keep them out of the repository
+reference_papers/
+# local agent settings and scratch
+.claude/
+results/_validation/
+
+# OPERA-RAG: kept on the PC, left out of the repository
+# discarded first labelling pass
+results/exp6/human_labels_quickpass.jsonl
+# rebuildable vector indexes (binary; they also contain the corpus text)
+**/lancedb/
+**/chroma/
+**/chroma_scaling/
+# raw corpus dumps and stray source documents
+results/_logs/
+results/exp1/_corpus/
+# superseded or other-machine runs, development-era results, scratch
+results/_archive/
+results/legacy/
+_to_delete/
+.vscode/

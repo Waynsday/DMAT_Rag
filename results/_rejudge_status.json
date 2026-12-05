@@ -1,0 +1,32 @@
+{
+  "exp6-judge-J2": {
+    "state": "ok",
+    "started": "2026-12-02T15:09:34Z",
+    "minutes": 37.8
+  },
+  "exp6-judge-J3": {
+    "state": "ok",
+    "started": "2026-12-02T15:47:23Z",
+    "minutes": 42.1
+  },
+  "exp6-repro": {
+    "state": "ok",
+    "started": "2026-12-02T16:29:31Z",
+    "minutes": 40.9
+  },
+  "exp6-analyze": {
+    "state": "ok",
+    "started": "2026-12-02T17:10:27Z",
+    "minutes": 0.2
+  },
+  "exp7-judge-J2": {
+    "state": "ok",
+    "started": "2026-12-02T17:10:42Z",
+    "minutes": 86.4
+  },
+  "exp7-analyze-J2": {
+    "state": "ok",
+    "started": "2026-12-02T18:37:07Z",
+    "minutes": 0.0
+  }
+}
